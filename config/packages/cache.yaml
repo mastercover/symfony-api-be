@@ -1,5 +1,9 @@
 framework:
     cache:
+        pools:
+            token_blacklist.cache:
+                adapter: cache.adapter.redis
+                provider: '%env(REDIS_DSN)%'
         # Unique name of your app: used to compute stable namespaces for cache keys.
         #prefix_seed: your_vendor_name/app_name
 
