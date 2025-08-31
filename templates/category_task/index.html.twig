@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CategoryTask index{% endblock %}
+
+{% block body %}
+    <h1>CategoryTask index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Information</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>DeletedAt</th>
+                <th>Status</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for category_task in category_tasks %}
+            <tr>
+                <td>{{ category_task.id }}</td>
+                <td>{{ category_task.name }}</td>
+                <td>{{ category_task.information }}</td>
+                <td>{{ category_task.createdAt ? category_task.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ category_task.updatedAt ? category_task.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ category_task.deletedAt ? category_task.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ category_task.status }}</td>
+                <td>
+                    <a href="{{ path('app_category_task_show', {'id': category_task.id}) }}">show</a>
+                    <a href="{{ path('app_category_task_edit', {'id': category_task.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_category_task_new') }}">Create new</a>
+{% endblock %}
